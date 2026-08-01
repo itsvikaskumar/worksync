@@ -1,0 +1,366 @@
+/* Premium CSS Theme for WorkSync - Midnight Emerald Theme */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+@import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css");
+
+:root {
+    --bg-primary: #070913;
+    --bg-secondary: #0d121f;
+    --bg-card: rgba(13, 20, 32, 0.75);
+    --border-color: rgba(16, 185, 129, 0.1);
+    --text-primary: #f3f4f6;
+    --text-secondary: #9ca3af;
+    --text-muted: #6b7280;
+    
+    --primary-indigo: #10b981;
+    --primary-indigo-hover: #059669;
+    --accent-violet: #14b8a6;
+    --accent-violet-hover: #0d9488;
+    
+    --status-pending: #f59e0b;
+    --status-in-progress: #06b6d4;
+    --status-under-review: #a855f7;
+    --status-completed: #10b981;
+    
+    --status-pending-bg: rgba(245, 158, 11, 0.12);
+    --status-in-progress-bg: rgba(6, 182, 212, 0.12);
+    --status-under-review-bg: rgba(168, 85, 247, 0.12);
+    --status-completed-bg: rgba(16, 185, 129, 0.12);
+
+    --priority-high: #ef4444;
+    --priority-medium: #f59e0b;
+    --priority-low: #10b981;
+    
+    --priority-high-bg: rgba(239, 68, 68, 0.12);
+    --priority-medium-bg: rgba(245, 158, 11, 0.12);
+    --priority-low-bg: rgba(16, 185, 129, 0.12);
+
+    --sidebar-width: 260px;
+    --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* Glassmorphic Cards with Emerald glow */
+.glass-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.45);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+    border-color: rgba(16, 185, 129, 0.25);
+    box-shadow: 0 15px 50px 0 rgba(16, 185, 129, 0.08);
+}
+
+/* Curved Floating Sidebar Layout */
+.wrapper {
+    display: flex;
+    width: 100%;
+    align-items: stretch;
+    flex: 1;
+}
+
+#sidebar {
+    min-width: var(--sidebar-width);
+    max-width: var(--sidebar-width);
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--border-color);
+    transition: all 0.3s;
+    z-index: 1000;
+}
+
+#sidebar.active {
+    margin-left: calc(-1 * var(--sidebar-width));
+}
+
+#content {
+    width: 100%;
+    padding: 30px;
+    min-height: 100vh;
+    transition: all 0.3s;
+}
+
+/* Sidebar styling */
+.sidebar-header {
+    padding: 24px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-header .logo-text {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary-indigo), var(--accent-violet));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+ul.components {
+    padding: 20px 0;
+}
+
+ul.components li {
+    padding: 3px 15px;
+}
+
+ul.components li a {
+    padding: 12px 15px;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-secondary);
+    border-radius: 12px;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+ul.components li a:hover {
+    color: var(--text-primary);
+    background: rgba(16, 185, 129, 0.06);
+}
+
+ul.components li.active a {
+    color: #fff;
+    background: linear-gradient(135deg, var(--primary-indigo), var(--accent-violet));
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+}
+
+/* Custom Navbar */
+.navbar-custom {
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 30px;
+}
+
+/* Buttons */
+.btn-indigo {
+    background: linear-gradient(135deg, var(--primary-indigo), var(--accent-violet));
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 20px;
+    font-weight: 500;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.2);
+}
+
+.btn-indigo:hover {
+    background: linear-gradient(135deg, var(--primary-indigo-hover), var(--accent-violet-hover));
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+}
+
+.btn-outline-custom {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 10px 20px;
+    transition: all 0.2s;
+}
+
+.btn-outline-custom:hover {
+    background: rgba(16, 185, 129, 0.05);
+    color: #fff;
+    border-color: var(--primary-indigo);
+}
+
+/* Badges */
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: inline-block;
+}
+
+.status-pending { color: var(--status-pending); background: var(--status-pending-bg); }
+.status-in_progress { color: var(--status-in-progress); background: var(--status-in-progress-bg); }
+.status-under_review { color: var(--status-under-review); background: var(--status-under-review-bg); }
+.status-completed { color: var(--status-completed); background: var(--status-completed-bg); }
+
+.priority-badge {
+    padding: 6px 12px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: inline-block;
+}
+
+.priority-high { color: var(--priority-high); background: var(--priority-high-bg); }
+.priority-medium { color: var(--priority-medium); background: var(--priority-medium-bg); }
+.priority-low { color: var(--priority-low); background: var(--priority-low-bg); }
+
+/* Forms */
+.form-control-custom {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary) !important;
+    border-radius: 12px;
+    padding: 12px 16px;
+    transition: all 0.2s;
+}
+
+.form-control-custom:focus {
+    background-color: rgba(255, 255, 255, 0.06);
+    border-color: var(--primary-indigo);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    outline: none;
+}
+
+select.form-control-custom option {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+/* Tables */
+.table-custom {
+    color: var(--text-primary);
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+}
+
+.table-custom th {
+    color: var(--text-secondary);
+    font-weight: 500;
+    border: none;
+    padding: 12px 20px;
+}
+
+.table-custom tbody tr {
+    background-color: rgba(255, 255, 255, 0.01);
+    transition: all 0.2s;
+}
+
+.table-custom tbody tr:hover {
+    background-color: rgba(16, 185, 129, 0.03);
+}
+
+.table-custom td {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    padding: 16px 20px;
+}
+
+.table-custom td:first-child {
+    border-left: 1px solid var(--border-color);
+    border-top-left-radius: 14px;
+    border-bottom-left-radius: 14px;
+}
+
+.table-custom td:last-child {
+    border-right: 1px solid var(--border-color);
+    border-top-right-radius: 14px;
+    border-bottom-right-radius: 14px;
+}
+
+/* Circular Progress Ring Widget */
+.progress-ring-container {
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 60px;
+    height: 60px;
+}
+
+.progress-ring-circle {
+    transition: stroke-dashoffset 0.35s;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+}
+
+.progress-ring-text {
+    position: absolute;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Chat bubble styling for task comments */
+.comment-bubble {
+    max-width: 75%;
+    padding: 14px 18px;
+    border-radius: 18px;
+    margin-bottom: 15px;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.comment-left {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    border-bottom-left-radius: 4px;
+    align-self: flex-start;
+}
+
+.comment-right {
+    background-color: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-bottom-right-radius: 4px;
+    align-self: flex-end;
+}
+
+.comment-user-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--primary-indigo);
+    margin-bottom: 4px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(16, 185, 129, 0.15);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(16, 185, 129, 0.35);
+}
+
+.auth-bg {
+    background: radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(20, 184, 166, 0.08) 0%, transparent 40%),
+                var(--bg-primary);
+    min-height: 100vh;
+}
+
+@media (max-width: 768px) {
+    #sidebar {
+        margin-left: calc(-1 * var(--sidebar-width));
+    }
+    #sidebar.active {
+        margin-left: 0;
+    }
+    #content {
+        padding: 15px;
+    }
+}
